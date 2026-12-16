@@ -19,7 +19,9 @@ Amelia, 2026-12-16, choosing from the levels offered: "Level 2: push after revie
   Nothing scans what a cloud session pushes.
 - Forge: GitHub; PR means pull request.
 - CI: none.
-  If GitHub Actions are added to generate profile images, their run result goes in the PR body.
+  The "Profile images" workflow (`.github/workflows/profile-images.yml`) is not CI: it runs daily and on demand, draws the README's images, and commits them to the `output` branch as `github-actions[bot]`.
+  `output` holds generated images only; agents never edit or push it, and the ruleset does not cover it.
+  A change to the workflow gets the review, and the result of a run on it goes in the PR body.
 - Commit identity: cloud sessions commit as the container's own identity, which is deliberate (global rules); local sessions use the address Amelia's global agent rules give for GitHub.
 - Branch clean-up: agents delete branches proven merged, one delete per call, each reported.
   Proven merged means every commit on the branch, or its exact change, is in `origin/main`, or its pull request was merged with the branch's tip as head; the branch clean-up script named in Amelia's global agent rules checks exactly that, and anything it cannot prove waits for Amelia.

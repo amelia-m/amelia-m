@@ -1,0 +1,102 @@
+# Draws the profile README's images and publishes them to the `output`
+# branch, which the README links to. Nothing is fetched from a third-party
+# server when someone views the profile.
+#
+# Counts: the stats card shows public activity only (GITHUB_TOKEN). The
+# streak card, 3D calendar and snake read the contribution calendar, which
+# includes private contributions as counts once "Include private
+# contributions on my profile" is on in GitHub's profile settings.
+#
+# Each action is pinned to the commit of the tag named beside it.
+
+name: Profile images
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-images
+  cancel-in-progress: false
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Stats card, light
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Stats card, dark
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&theme=dark_github
+          path: dist/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card, light
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&theme=default&hide_border=true
+          path: dist/streak.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card, dark
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&theme=github-dark-blue&hide_border=true
+          path: dist/streak-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light
+            dist/snake-dark.svg?palette=github-dark
+
+      - name: Collect images and write the refresh stamp
+        run: |
+          cp profile-3d-contrib/profile-green.svg dist/calendar-3d.svg
+          cp profile-3d-contrib/profile-night-green.svg dist/calendar-3d-dark.svg
+          stamp="Images refreshed $(date -u +%Y-%m-%d) (UTC)"
+          for v in light:#57606a dark:#8b949e; do
+            name="${v%%:*}"; colour="${v#*:}"
+            file=dist/refreshed.svg; [ "$name" = dark ] && file=dist/refreshed-dark.svg
+            printf '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="20"><text x="160" y="14" text-anchor="middle" font-family="sans-serif" font-size="12" fill="%s">%s</text></svg>\n' "$colour" "$stamp" > "$file"
+          done
+          ls -l dist
+
+      - name: Publish to the output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin output; then
+            git worktree add -B output out FETCH_HEAD
+          else
+            git worktree add --orphan -b output out
+          fi
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp dist/*.svg out/
+          cd out
+          git add -A
+          git commit -m "Refresh profile images" || exit 0
+          git push origin output
