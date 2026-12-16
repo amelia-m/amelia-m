@@ -18,4 +18,4 @@ Most of it starts the same way: a dataset somebody needs to trust and can't yet.
 - **[pleasantry](https://github.com/amelia-m/pleasantry)**: a toy project started in a workshop at posit::conf(2026).
   Randomized compliments and farewells, from sincere through backhanded to pseudo-Shakespearean.
 
-[amelia-m.github.io](https://amelia-m.github.io) · [ORCID](https://orcid.org/0000-0002-0277-4064) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=AcbJlasAAAAJ)
+[amelia-m.github.io](https://amelia-m.github.io) · [ORCID](https://orcid.org/0000-0002-0277-4064) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=AcbJlasAAAAJ) · [CodersRank](https://profile.codersrank.io/user/amelia-m/)
