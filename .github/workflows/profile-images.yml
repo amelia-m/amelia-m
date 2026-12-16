@@ -2,7 +2,8 @@
 # branch, which the README links to. Nothing is fetched from a third-party
 # server when someone views the profile.
 #
-# Counts: the stats card shows public activity only (GITHUB_TOKEN). The
+# Counts: the stats and top languages cards show public repositories only
+# (GITHUB_TOKEN); top languages leaves out HTML, CSS and SCSS. The
 # streak card, 3D calendar and snake read the contribution calendar, which
 # includes private contributions as counts once "Include private
 # contributions on my profile" is on in GitHub's profile settings.
@@ -51,6 +52,26 @@ jobs:
           card: stats
           options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&theme=dark_github
           path: dist/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: 2.3.1
+          fail_on_error: true
+
+      - name: Top languages card, light
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=html,css,scss&hide_border=true&theme=light_github
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: 2.3.1
+          fail_on_error: true
+
+      - name: Top languages card, dark
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=html,css,scss&hide_border=true&theme=dark_github
+          path: dist/top-langs-dark.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           core_version: 2.3.1
           fail_on_error: true
