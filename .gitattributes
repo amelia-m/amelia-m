@@ -3,5 +3,8 @@
 *.cmd text eol=crlf
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
 *.gif binary
 *.pdf binary

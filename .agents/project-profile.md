@@ -13,7 +13,8 @@ Amelia, 2026-12-16, choosing from the levels offered: "Level 2: push after revie
 - Own branch only; never push to `main`.
 - Clean local review: the review the `review` skill picks ran (in a cloud session, normally `/code-review`), and every finding is fixed or answered in the pull request body.
   No tests here: review only.
-  A docs-only change, such as README wording, needs no review: the agent re-reads its own diff and says so.
+  A change to `README.md` alone needs no review: the agent re-reads its own diff and says so.
+  Changes to this profile, `AGENTS.md`, `CLAUDE.md`, `.gitattributes`, `.gitignore` or any workflow file still get the review.
 - Read the diff before every push for anything about other people, private links or personal details.
   Nothing scans what a cloud session pushes.
 - Forge: GitHub; PR means pull request.
@@ -21,6 +22,8 @@ Amelia, 2026-12-16, choosing from the levels offered: "Level 2: push after revie
   If GitHub Actions are added to generate profile images, their run result goes in the PR body.
 - Commit identity: cloud sessions commit as the container's own identity, which is deliberate (global rules); local sessions use the address agent-config's `git-identities.psd1` gives for GitHub.
 - Branch clean-up: agents delete branches proven merged, one delete per call, each reported.
+  Proven merged means every commit on the branch, or its exact change, is in `origin/main`, or its pull request was merged with the branch's tip as head; agent-config's `cleanup-merged-branches.ps1` checks exactly that, and anything it cannot prove waits for Amelia.
+  A worktree on the branch is removed first with `git worktree remove`, never `--force`.
   Amelia, 2026-12-16: "Agents clean up".
   A cloud session's proxy refuses branch deletes, so there they are listed for Amelia instead.
 - Still Amelia's at every level: deleting a branch or tag holding work found nowhere else, force-pushing, rewriting history, repository settings.
@@ -31,7 +34,8 @@ Amelia, 2026-12-16, choosing from the levels offered: "Level 2: push after revie
 
 Same as the website repository (Amelia, 2026-12-16: "Same as the site").
 End commit messages with a `Co-Authored-By: Claude <model name> <noreply@anthropic.com>` trailer naming the model writing that commit, taken from the harness's current attribution line, never copied from an earlier commit or from this file, and keep the harness's `Claude-Session` line.
-Pull request descriptions and comments an agent posts carry the harness's generated-with footer, with a `Model: Claude <model name>` line of its own just above it.
+Pull request text gets the harness's generated-with footer.
+Pull request descriptions and the comments an agent posts on GitHub also name the model, on a line of their own just above that footer: `Model: Claude <model name>`.
 A commit or PR carrying more than one model's work names each.
 
 ## House style
