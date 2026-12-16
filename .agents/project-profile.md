@@ -28,8 +28,8 @@ Amelia, 2026-12-16, choosing from the levels offered: "Level 2: push after revie
   A cloud session's proxy refuses branch deletes, so there they are listed for Amelia instead.
 - Still Amelia's at every level: deleting a branch or tag holding work found nowhere else, force-pushing, rewriting history, repository settings.
 - Forge settings checked 2026-12-16 by the GitHub API: public; `allow_auto_merge` false; `delete_branch_on_merge` false.
-  Ruleset "protect-main" (id 29661513), added by Amelia the same day, is active on the default branch with no bypass actors.
-  It blocks deletion and force-pushes and requires a pull request (0 approvals; merge, squash and rebase allowed).
+  Ruleset "protect-main" (id 29661513) is active on the default branch, `main`, with no bypass actors; Amelia, 2026-12-16: "saved the ruleset, check it".
+  It blocks deletion of and force-pushes to `main`, and requires a pull request (0 approvals; merge, squash and rebase allowed).
   Nothing on GitHub can enforce the review or the ask-before-merging rule: they rest on this section.
 
 ## Attribution
