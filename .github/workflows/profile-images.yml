@@ -9,8 +9,8 @@
 #
 # Two jobs, so the third-party drawing steps never hold a token that can
 # push: `draw` reads only and hands the images over as an artifact;
-# `publish` has write access and runs no third-party code but checkout and
-# the artifact download.
+# `publish` has write access and runs only GitHub's own checkout and
+# artifact download actions.
 #
 # Each action is pinned to the commit of the tag named beside it. The stats
 # action installs its drawing library from npm at run time, so that is
@@ -35,10 +35,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Stats card, light
         uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
@@ -105,6 +101,7 @@ jobs:
           path: dist/*.svg
           if-no-files-found: error
           retention-days: 3
+          overwrite: true
 
   publish:
     needs: draw
