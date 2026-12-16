@@ -23,7 +23,7 @@ Most of it starts the same way: a dataset somebody needs to trust and can't yet.
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/stats-dark.svg">
-  <img alt="GitHub stats: stars, commits, pull requests and issues" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/stats.svg" height="165">
+  <img alt="GitHub stats: stars, commits, pull requests, issues and repositories contributed to" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/stats.svg" height="165">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/streak-dark.svg">
