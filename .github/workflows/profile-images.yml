@@ -2,8 +2,9 @@
 # branch, which the README links to. Nothing is fetched from a third-party
 # server when someone views the profile.
 #
-# Counts: the stats and top languages cards show public repositories only
-# (GITHUB_TOKEN); top languages leaves out HTML, CSS and SCSS. The
+# Counts: the stats card counts public activity only (GITHUB_TOKEN); top
+# languages counts only Amelia's own public repositories, not forks, and
+# leaves out HTML, CSS and SCSS. The
 # streak card, 3D calendar and snake read the contribution calendar, which
 # includes private contributions as counts once "Include private
 # contributions on my profile" is on in GitHub's profile settings.

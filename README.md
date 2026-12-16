@@ -34,7 +34,7 @@ Most of it starts the same way: a dataset somebody needs to trust and can't yet.
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/top-langs-dark.svg">
-  <img alt="Most used languages in public repositories" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/top-langs.svg" height="165">
+  <img alt="Most used languages in public repositories" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/top-langs.svg">
 </picture>
 </p>
 
