@@ -1,0 +1,161 @@
+# Draws the profile README's images and publishes them to the `output`
+# branch, which the README links to. Nothing is fetched from a third-party
+# server when someone views the profile.
+#
+# Counts: the stats card counts public activity only (GITHUB_TOKEN); top
+# languages counts only Amelia's own public repositories, not forks, and
+# leaves out HTML, CSS and SCSS. The
+# streak card, 3D calendar and snake read the contribution calendar, which
+# includes private contributions as counts once "Include private
+# contributions on my profile" is on in GitHub's profile settings.
+#
+# Two jobs, so the third-party drawing steps never hold a token that can
+# push: `draw` reads only and hands the images over as an artifact;
+# `publish` has write access and runs only GitHub's own checkout and
+# artifact download actions.
+#
+# Each action is pinned to the commit of the tag named beside it. The stats
+# action installs its drawing library from npm at run time, so that is
+# pinned too, with core_version.
+
+name: Profile images
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-images
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Stats card, light
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&theme=light_github
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: 2.3.1
+          fail_on_error: true
+
+      - name: Stats card, dark
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&hide_border=true&theme=dark_github
+          path: dist/stats-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: 2.3.1
+          fail_on_error: true
+
+      - name: Top languages card, light
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=html,css,scss&hide_border=true&theme=light_github
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: 2.3.1
+          fail_on_error: true
+
+      - name: Top languages card, dark
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&hide=html,css,scss&hide_border=true&theme=dark_github
+          path: dist/top-langs-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          core_version: 2.3.1
+          fail_on_error: true
+
+      - name: Streak card, light
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&theme=default&hide_border=true
+          path: dist/streak.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Streak card, dark
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&theme=github-dark-blue&hide_border=true
+          path: dist/streak-dark.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light
+            dist/snake-dark.svg?palette=github-dark
+
+      - name: Collect images and write the refresh stamp
+        run: |
+          cp profile-3d-contrib/profile-green-animate.svg dist/calendar-3d.svg
+          cp profile-3d-contrib/profile-night-green.svg dist/calendar-3d-dark.svg
+          stamp="Images refreshed $(date -u +%Y-%m-%d) (UTC)"
+          for v in light:#57606a dark:#8b949e; do
+            name="${v%%:*}"; colour="${v#*:}"
+            file=dist/refreshed.svg; [ "$name" = dark ] && file=dist/refreshed-dark.svg
+            printf '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="20"><text x="160" y="14" text-anchor="middle" font-family="sans-serif" font-size="12" fill="%s">%s</text></svg>\n' "$colour" "$stamp" > "$file"
+          done
+          ls -l dist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: profile-images
+          path: dist/*.svg
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  publish:
+    needs: draw
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: profile-images
+          path: dist
+
+      - name: Publish to the output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rc=0
+          git ls-remote --exit-code --heads origin output > /dev/null || rc=$?
+          if [ "$rc" -eq 0 ]; then
+            git fetch --depth=1 origin output
+            git worktree add -B output out FETCH_HEAD
+          elif [ "$rc" -eq 2 ]; then
+            git worktree add --orphan -b output out
+          else
+            echo "Could not read the remote's branches (exit $rc)" >&2
+            exit "$rc"
+          fi
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp dist/*.svg out/
+          cd out
+          git add -A
+          git commit -m "Refresh profile images" || exit 0
+          git push origin output

@@ -18,4 +18,45 @@ Most of it starts the same way: a dataset somebody needs to trust and can't yet.
 - **[pleasantry](https://github.com/amelia-m/pleasantry)**: a toy project started in a workshop at posit::conf(2026).
   Randomized compliments and farewells, from sincere through backhanded to pseudo-Shakespearean.
 
-[amelia-m.github.io](https://amelia-m.github.io) · [ORCID](https://orcid.org/0000-0002-0277-4064) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=AcbJlasAAAAJ)
+### Activity
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/stats-dark.svg">
+  <img alt="GitHub stats: stars, commits, pull requests, issues and repositories contributed to" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/stats.svg" height="165">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/streak-dark.svg">
+  <img alt="Contribution streak" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/streak.svg" height="165">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/top-langs-dark.svg">
+  <img alt="Most used languages in public repositories" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/top-langs.svg">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/calendar-3d-dark.svg">
+  <img alt="Contribution calendar in 3D" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/calendar-3d.svg" width="100%">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/snake-dark.svg">
+  <img alt="A snake eating the contribution grid" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/snake.svg">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amelia-m/amelia-m/output/refreshed-dark.svg">
+  <img alt="When these images were last refreshed" src="https://raw.githubusercontent.com/amelia-m/amelia-m/output/refreshed.svg">
+</picture>
+</p>
+
+[amelia-m.github.io](https://amelia-m.github.io) · [ORCID](https://orcid.org/0000-0002-0277-4064) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=AcbJlasAAAAJ) · [CodersRank](https://profile.codersrank.io/user/amelia-m/)
