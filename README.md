@@ -3,7 +3,7 @@
 I'm a quantitative methodologist at the University of Nebraska–Lincoln.
 I help people work out whether their data measures what they think it does, and when the same problem keeps coming up, I build an R or Shiny tool for it.
 
-Most of it starts the same way: a dataset somebody needs to trust and can't yet.
+Most of it starts the same way: someone with data and a question they want it to answer.
 
 ### What I'm building
 
