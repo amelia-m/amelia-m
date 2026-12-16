@@ -20,9 +20,9 @@ Amelia, 2026-12-16, choosing from the levels offered: "Level 2: push after revie
 - Forge: GitHub; PR means pull request.
 - CI: none.
   If GitHub Actions are added to generate profile images, their run result goes in the PR body.
-- Commit identity: cloud sessions commit as the container's own identity, which is deliberate (global rules); local sessions use the address agent-config's `git-identities.psd1` gives for GitHub.
+- Commit identity: cloud sessions commit as the container's own identity, which is deliberate (global rules); local sessions use the address Amelia's global agent rules give for GitHub.
 - Branch clean-up: agents delete branches proven merged, one delete per call, each reported.
-  Proven merged means every commit on the branch, or its exact change, is in `origin/main`, or its pull request was merged with the branch's tip as head; agent-config's `cleanup-merged-branches.ps1` checks exactly that, and anything it cannot prove waits for Amelia.
+  Proven merged means every commit on the branch, or its exact change, is in `origin/main`, or its pull request was merged with the branch's tip as head; the branch clean-up script named in Amelia's global agent rules checks exactly that, and anything it cannot prove waits for Amelia.
   A worktree on the branch is removed first with `git worktree remove`, never `--force`.
   Amelia, 2026-12-16: "Agents clean up".
   A cloud session's proxy refuses branch deletes, so there they are listed for Amelia instead.
